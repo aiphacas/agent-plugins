@@ -36,12 +36,16 @@ def _dump_json(obj: dict) -> bytes:
     return (json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
 
+def _read_lf(path: Path) -> str:
+    return path.read_text(encoding="utf-8").replace("\r\n", "\n")
+
+
 def _load_assets() -> Tuple[dict, str, str, str, bytes, bytes]:
-    meta = json.loads((ROOT / "source" / "meta.json").read_text(encoding="utf-8"))
-    skill_md = (ROOT / "skills" / "aiphacas-chem-rd" / "SKILL.md").read_text(encoding="utf-8")
-    agent_md = (ROOT / "agents" / "aiphacas-chemistry-rd-expert.md").read_text(encoding="utf-8")
-    rules_md = (ROOT / "rules" / "AGENTS.md").read_text(encoding="utf-8")
-    logo_svg = (ROOT / "assets" / "logo.svg").read_bytes()
+    meta = json.loads(_read_lf(ROOT / "source" / "meta.json"))
+    skill_md = _read_lf(ROOT / "skills" / "aiphacas-chem-rd" / "SKILL.md")
+    agent_md = _read_lf(ROOT / "agents" / "aiphacas-chemistry-rd-expert.md")
+    rules_md = _read_lf(ROOT / "rules" / "AGENTS.md")
+    logo_svg = _read_lf(ROOT / "assets" / "logo.svg").encode("utf-8")
     logo_png = (ROOT / "assets" / "logo.png").read_bytes()
     return meta, skill_md, agent_md, rules_md, logo_svg, logo_png
 
@@ -426,6 +430,7 @@ def _write_zip(dest_zip: Path, files: Dict[str, bytes]) -> Tuple[int, str]:
     with zipfile.ZipFile(dest_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for rel_path in sorted(files.keys()):
             zi = zipfile.ZipInfo(filename=rel_path, date_time=FIXED_ZIP_TIME)
+            zi.create_system = 3
             zi.compress_type = zipfile.ZIP_DEFLATED
             zi.external_attr = 0o644 << 16
             zf.writestr(zi, files[rel_path])

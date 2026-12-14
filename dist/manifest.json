@@ -9,7 +9,7 @@
       "target": "workbuddy",
       "filename": "aiphacas-chem-workbuddy.zip",
       "size": 59711,
-      "sha256": "8d0e5316ab05b901c86d4fbd1e9b721d384a47fd0b6f7e585c4e7717e7476a45",
+      "sha256": "9a4d1fe7001dce6875fba4d93e5cdba01af6d596d527f01050f4f6425ae61fb4",
       "files": [
         ".codebuddy-plugin/plugin.json",
         ".mcp.json",
@@ -23,8 +23,8 @@
     {
       "target": "claude",
       "filename": "aiphacas-chem-claude.zip",
-      "size": 13719,
-      "sha256": "6f1a48e218de1afcd13fd2c4291cd64b01a715d0c546ae5cd177e22bb6429ae6",
+      "size": 13715,
+      "sha256": "5e16c996fe67c32945a9bbb76cc5bbe0d5f021e12a2d6f10bbd7eb2619ad005b",
       "files": [
         ".claude-plugin/plugin.json",
         ".mcp.json",
@@ -37,8 +37,8 @@
     {
       "target": "codex",
       "filename": "aiphacas-chem-codex.zip",
-      "size": 11426,
-      "sha256": "eb9e38e4d57b6613000f08c870a4b4c6ac1c2056539d182b7d91f796f2dee8be",
+      "size": 11422,
+      "sha256": "98c74d8c03037aa854ae380c0e474b40d015b8bd74377a5713be230c8c6db97d",
       "files": [
         "README.md",
         "assets/logo.svg",
@@ -50,8 +50,8 @@
     {
       "target": "antigravity",
       "filename": "aiphacas-chem-antigravity.zip",
-      "size": 14805,
-      "sha256": "0cbca851042424432576a0f75a5a84ce30a9ea2f2f858624c68f6654f304c3ba",
+      "size": 14801,
+      "sha256": "a157f59c7592158569147595fba966e5d98e40717c39a87e61b28dece0dcff12",
       "files": [
         "README.md",
         "agents/aiphacas-chemistry-rd-expert.md",
@@ -66,7 +66,7 @@
       "target": "doubao",
       "filename": "aiphacas-chem-doubao.zip",
       "size": 31002,
-      "sha256": "a4a79870fae52f4432fcc5d1880f2b798df1441b1ee8dd4de6541100280dbfeb",
+      "sha256": "f41cfe832bc034ec8ba851dbc871eeb1dbae2c3333b1911a7af1cb25d9d640d2",
       "files": [
         "README.md",
         "assets/logo.png",
@@ -79,7 +79,7 @@
       "target": "skill-only",
       "filename": "aiphacas-chem-skill.zip",
       "size": 5624,
-      "sha256": "1abe5f04181e93d161e9bcc0606b6bf2d355a0357bc47a476012436a9e9d10f3",
+      "sha256": "03d5ef50b4f86ff58e4969e122cf6fc32220ae8491f88c106f8c1395bb5a764f",
       "files": [
         "README.md",
         "SKILL.md",
