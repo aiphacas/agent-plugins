@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "aiphacas-chem-rd": {
+      "type": "streamable-http",
+      "url": "https://mcp.aiphacas.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "mcpServers": {
+    "aiphacas": {
+      "type": "http",
+      "url": "https://mcp.aiphacas.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${AIPHACAS_API_TOKEN}"
+      },
+      "x-workbuddy": {
+        "displayName": {
+          "zh": "AIPHACAS 化学研发平台",
+          "en": "AIPHACAS Chemistry R&D Platform"
+        },
+        "description": {
+          "zh": "连接后可查询化合物身份与结构、市场可得性与报价、反应条件记录，并发起逆合成路线分析。仅按需调用，全部为只读或计算类操作。",
+          "en": "Look up compound identity and structure, commercial availability and pricing, reaction conditions, and run retrosynthesis analyses. Read-only and controlled compute only."
+        },
+        "icon": "./avatars/aiphacas.png",
+        "auth": {
+          "type": "token",
+          "tokenSchema": {
+            "title": {
+              "zh": "连接 AIPHACAS 账号",
+              "en": "Connect your AIPHACAS account"
+            },
+            "description": {
+              "zh": "新版 WorkBuddy 支持 OAuth 浏览器一键登录；若客户端弹出本表单，请粘贴在 agent.aiphacas.com 生成的 API Token。",
+              "en": "Enter your AIPHACAS API token generated from agent.aiphacas.com."
+            },
+            "docUrl": "https://agent.aiphacas.com/docs/mcp-connect",
+            "docLabel": {
+              "zh": "如何获取 Token?",
+              "en": "How to get a token?"
+            },
+            "fields": [
+              {
+                "key": "AIPHACAS_API_TOKEN",
+                "label": {
+                  "zh": "AIPHACAS API Token",
+                  "en": "AIPHACAS API Token"
+                },
+                "placeholder": {
+                  "zh": "请输入 API Token",
+                  "en": "Enter API token"
+                },
+                "type": "password",
+                "required": true,
+                "description": {
+                  "zh": "将以 Authorization: Bearer 方式发送；平台按该账号权限返回数据。",
+                  "en": "Sent as Authorization: Bearer header; scoped to your account."
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

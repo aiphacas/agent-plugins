@@ -1,0 +1,69 @@
+{
+  "name": "aiphacas-chem-rd",
+  "workbuddyName": "aiphacas-chemistry-rd-expert",
+  "version": "1.2.0",
+  "displayName": {
+    "zh": "易合成 AIPHACAS 化学研发助手",
+    "en": "AIPHACAS Chemistry R&D Assistant"
+  },
+  "workbuddyDisplayName": {
+    "zh": "化学研发专家",
+    "en": "Chemistry R&D Expert"
+  },
+  "profession": {
+    "zh": "易合成 AIPHACAS",
+    "en": "AIPHACAS"
+  },
+  "description": {
+    "zh": "连接易合成 AIPHACAS 化学研发平台，提供化合物身份解析、一站式概览、市场可得性与参考报价、反应条件检索及逆合成路线分析。",
+    "en": "Connects the AIPHACAS chemistry R&D platform for compound identification, commercial availability and pricing, reaction condition lookup, and retrosynthesis route analysis."
+  },
+  "author": {
+    "name": "深圳易合成智能科技有限公司",
+    "email": "support@aiphacas.com",
+    "url": "https://aiphacas.com"
+  },
+  "homepage": "https://agent.aiphacas.com",
+  "repository": "https://github.com/aiphacas/agent-plugins",
+  "docUrl": "https://agent.aiphacas.com/docs/mcp-connect",
+  "mcpUrl": "https://mcp.aiphacas.com/mcp",
+  "license": "Apache-2.0",
+  "categoryId": "15-Education",
+  "keywords": [
+    "chemistry",
+    "retrosynthesis",
+    "reaction",
+    "cas",
+    "smiles",
+    "mcp",
+    "aiphacas"
+  ],
+  "tags": [
+    { "zh": "化学研发", "en": "Chemistry R&D" },
+    { "zh": "反应检索", "en": "Reaction Search" },
+    { "zh": "合成路线", "en": "Synthetic Route" }
+  ],
+  "defaultInitPrompt": {
+    "zh": "帮我确认这个化合物的身份并整理研发线索：CAS 50-78-2",
+    "en": "Confirm this compound's identity and summarise R&D leads: CAS 50-78-2"
+  },
+  "suggestedPrompts": [
+    "确认 CAS 50-78-2 的化合物身份，给出结构、分子式和权威标识",
+    "查一下苯甲酸在市面上能不能买到、大致什么价位",
+    "为目标分子 CC(=O)Oc1ccccc1C(=O)O 做一次逆合成路线分析"
+  ],
+  "quickPrompts": [
+    {
+      "zh": "确认 CAS 50-78-2 的化合物身份，给出结构、分子式和数据来源",
+      "en": "Confirm the compound for CAS 50-78-2 with structure, formula and data sources"
+    },
+    {
+      "zh": "查一下苯甲酸在市面上能不能买到、大致什么价位",
+      "en": "Check whether benzoic acid is commercially available and at what price range"
+    },
+    {
+      "zh": "为目标分子 CC(=O)Oc1ccccc1C(=O)O 做一次逆合成路线分析",
+      "en": "Run a retrosynthesis analysis for target molecule CC(=O)Oc1ccccc1C(=O)O"
+    }
+  ]
+}

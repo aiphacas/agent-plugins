@@ -1,0 +1,32 @@
+name: Build and Verify Plugins
+
+on:
+  push:
+    branches: ["main"]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax check build script
+        run: python -m py_compile scripts/build.py
+
+      - name: Build and validate all platform plugins
+        run: python scripts/build.py
+
+      - name: Verify generated plugins and dist artifacts are up to date
+        run: git diff --exit-code -- plugins/ dist/
+
+      - name: Upload built plugin packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: aiphacas-agent-plugins
+          path: dist/*

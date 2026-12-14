@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "aiphacas",
+  "version": "1.2.0",
+  "description": "易合成 AIPHACAS 官方化学研发 Agent、插件（Plugin）与技能（Skill）市场",
+  "owner": {
+    "name": "易合成 AIPHACAS",
+    "email": "support@aiphacas.com",
+    "url": "https://aiphacas.com"
+  },
+  "plugins": [
+    {
+      "name": "aiphacas-chem-rd",
+      "description": "连接易合成 AIPHACAS 化学研发平台：化合物身份确认、市场现货与报价、反应条件检索及逆合成路线规划。",
+      "version": "1.2.0",
+      "author": {
+        "name": "深圳易合成智能科技有限公司",
+        "email": "support@aiphacas.com",
+        "url": "https://aiphacas.com"
+      },
+      "homepage": "https://agent.aiphacas.com",
+      "repository": "https://github.com/aiphacas/agent-plugins",
+      "license": "Apache-2.0",
+      "keywords": [
+        "chemistry",
+        "retrosynthesis",
+        "reaction",
+        "cas",
+        "smiles",
+        "mcp",
+        "aiphacas"
+      ],
+      "source": "./plugins/claude"
+    }
+  ]
+}

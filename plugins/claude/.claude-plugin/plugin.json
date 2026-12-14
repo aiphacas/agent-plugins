@@ -1,0 +1,21 @@
+{
+  "name": "aiphacas-chem-rd",
+  "version": "1.2.0",
+  "description": "连接易合成 AIPHACAS 化学研发平台，提供化合物身份解析、一站式概览、市场可得性与参考报价、反应条件检索及逆合成路线分析。",
+  "author": {
+    "name": "深圳易合成智能科技有限公司",
+    "email": "support@aiphacas.com"
+  },
+  "homepage": "https://agent.aiphacas.com",
+  "repository": "https://github.com/aiphacas/agent-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "chemistry",
+    "retrosynthesis",
+    "reaction",
+    "cas",
+    "smiles",
+    "mcp",
+    "aiphacas"
+  ]
+}

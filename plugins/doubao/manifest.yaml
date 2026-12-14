@@ -1,0 +1,17 @@
+name: aiphacas-chem-rd
+version: 1.2.0
+display_name: "易合成 AIPHACAS 化学研发助手"
+description: "连接易合成 AIPHACAS 化学研发平台，提供化合物身份解析、一站式概览、市场可得性与参考报价、反应条件检索及逆合成路线分析。"
+homepage: "https://agent.aiphacas.com"
+skill: "./skill/SKILL.md"
+mcp:
+  transport: streamable-http
+  url: "https://mcp.aiphacas.com/mcp"
+  auth:
+    type: bearer
+    header: Authorization
+    prefix: "Bearer "
+    doc_url: "https://agent.aiphacas.com/docs/mcp-connect"
+permissions:
+  - read_only_query
+  - controlled_compute
