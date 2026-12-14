@@ -299,49 +299,67 @@ def _build_antigravity(meta: dict, skill_md: str, agent_md: str, rules_md: str, 
 
 
 def _build_doubao(meta: dict, skill_md: str, logo_png: bytes) -> Dict[str, bytes]:
-    manifest_yaml = "\n".join([
-        f"name: {meta['name']}",
-        f"version: {meta['version']}",
-        f"display_name: \"{meta['displayName']['zh']}\"",
-        f"description: \"{meta['description']['zh']}\"",
-        f"homepage: \"{meta['homepage']}\"",
-        "skill: \"./skill/SKILL.md\"",
-        "mcp:",
-        "  transport: streamable-http",
-        f"  url: \"{meta['mcpUrl']}\"",
-        "  auth:",
-        "    type: bearer",
-        "    header: Authorization",
-        "    prefix: \"Bearer \"",
-        f"    doc_url: \"{meta['docUrl']}\"",
-        "permissions:",
-        "  - read_only_query",
-        "  - controlled_compute",
-        "",
-    ]).encode("utf-8")
+    # 严格遵守 @doubao-dev/cli 官方标准协议插件结构:
+    # - 根 plugin.json(Agent Plugins 1.0.0 + extensions["com.doubao"] 必填展示项与图标)
+    # - 根 mcp.json(type: streamable-http, 不含 ${ENV} 占位头; 服务端已支持标准 MCP OAuth + DCR)
+    # - skills/<name>/SKILL.md(含 name/description/metadata.display_name/display_description)
+    # - com.doubao/assets/icon.png(512x512 PNG <= 500KB)
+    plugin_json = {
+        "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+        "name": meta["name"],
+        "version": meta["version"],
+        "description": meta["description"]["zh"],
+        "author": {
+            "name": meta["author"]["name"],
+            "email": meta["author"]["email"],
+            "url": meta["author"]["url"],
+        },
+        "homepage": meta["homepage"],
+        "repository": meta["repository"],
+        "license": meta["license"],
+        "keywords": meta["keywords"],
+        "extensions": {
+            "com.doubao": {
+                "displayName": {
+                    "zh": "易合成化学研发助手",
+                    "en": "AIPHACAS Chemistry R&D",
+                },
+                "displayDescription": {
+                    "zh": meta["description"]["zh"],
+                    "en": meta["description"]["en"],
+                },
+                "icon": "./com.doubao/assets/icon.png",
+                "chatIcon": "./com.doubao/assets/icon.png",
+                "mcpServers": {
+                    "aiphacas-chem-rd": {
+                        "displayName": {
+                            "zh": "易合成 AIPHACAS 化学研发平台",
+                            "en": "AIPHACAS Chemistry R&D Platform",
+                        },
+                        "displayDescription": {
+                            "zh": "提供化合物身份确认、一站式概览、现货参考报价、文献反应条件检索与逆合成路线规划（只读与受控计算）。",
+                            "en": "Compound identification, overview, catalog pricing, reaction lookup, and retrosynthesis route analysis.",
+                        },
+                        "icon": "./com.doubao/assets/icon.png",
+                    }
+                },
+            }
+        },
+    }
     mcp_json = {
+        "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
         "mcpServers": {
             "aiphacas-chem-rd": {
-                "type": "http",
+                "type": "streamable-http",
                 "url": meta["mcpUrl"],
-                "headers": {"Authorization": "Bearer ${AIPHACAS_API_TOKEN}"},
             }
-        }
+        },
     }
     return {
-        "manifest.yaml": manifest_yaml,
-        "skill/SKILL.md": skill_md.encode("utf-8"),
+        "plugin.json": _dump_json(plugin_json),
         "mcp.json": _dump_json(mcp_json),
-        "assets/logo.png": logo_png,
-        "README.md": _platform_readme(
-            meta,
-            "豆包开放平台 / 豆包工作插件包",
-            [
-                "豆包开放平台上架：解压 `aiphacas-chem-doubao.zip` 作为 `dbx` 应用插件项目模板提交审核。",
-                "豆包 PC / 豆包工作台个人使用：下载 `aiphacas-chem-skill.zip` 直接上传至「我的技能」，并在「连接器」中添加远程 MCP `https://mcp.aiphacas.com/mcp`。",
-                "前往 `https://agent.aiphacas.com/#open=mcp` 生成 API Token 并填入认证头即可。",
-            ],
-        ),
+        "skills/aiphacas-chem-rd/SKILL.md": skill_md.encode("utf-8"),
+        "com.doubao/assets/icon.png": logo_png,
     }
 
 
@@ -432,7 +450,7 @@ def _write_zip(dest_zip: Path, files: Dict[str, bytes]) -> Tuple[int, str]:
             zi = zipfile.ZipInfo(filename=rel_path, date_time=FIXED_ZIP_TIME)
             zi.create_system = 3
             zi.compress_type = zipfile.ZIP_DEFLATED
-            zi.external_attr = 0o644 << 16
+            zi.external_attr = 0o100644 << 16
             zf.writestr(zi, files[rel_path])
     raw = dest_zip.read_bytes()
     return len(raw), hashlib.sha256(raw).hexdigest()
@@ -474,7 +492,7 @@ def build_all(check_only: bool = False) -> dict:
             "doubao",
             "aiphacas-chem-doubao.zip",
             _build_doubao(meta, skill_md, logo_png),
-            ["manifest.yaml", "skill/SKILL.md", "mcp.json"],
+            ["plugin.json", "mcp.json", "skills/aiphacas-chem-rd/SKILL.md", "com.doubao/assets/icon.png"],
         ),
         (
             "skill-only",

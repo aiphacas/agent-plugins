@@ -40,7 +40,7 @@ https://mcp.aiphacas.com/mcp
 | OpenAI Codex | `plugins/codex` · `dist/aiphacas-chem-codex.zip` | Agent Plugins 1.0.0（根 `plugin.json` + `mcp.json` + `skills/`） | 在 Codex「创建插件」直接上传 `.zip`；或执行下方 CLI 命令 |
 | Claude（Code / Cowork） | `plugins/claude` · `dist/aiphacas-chem-claude.zip` | `.claude-plugin/plugin.json` + `.mcp.json` | Cowork 直接上传 `.zip`；Claude Code 执行下方市场命令 |
 | Antigravity | `plugins/antigravity` · `dist/aiphacas-chem-antigravity.zip` | `plugin.json` + `mcp_config.json` + `rules/AGENTS.md` | 解压至 `~/.gemini/config/plugins/aiphacas-chem-rd/` 或 `.agents/plugins/` |
-| 豆包工作 / 开放平台 | `plugins/doubao` · `dist/aiphacas-chem-doubao.zip` | `manifest.yaml` + `skill/SKILL.md` + `mcp.json` | 个人端传 `aiphacas-chem-skill.zip` + 配远程 MCP；开放平台用主包提审 |
+| 豆包工作 / 开放平台 | `plugins/doubao` · `dist/aiphacas-chem-doubao.zip` | 豆包标准协议插件（根 `plugin.json` + `extensions["com.doubao"]` + `mcp.json` + `skills/`） | 豆包工作客户端「插件 · 技能 → 上传插件」直接上传 `.zip`，连接时自动走标准 OAuth |
 | 千问工作 / 千问办公 | `plugins/claude` / `plugins/skill-only` · `dist/aiphacas-chem-skill.zip` | 企业套件兼容 `.claude-plugin`；个人端纯 `SKILL.md` | 个人端「扩展 → 技能」传纯技能包 +「连接器」粘贴 MCP JSON |
 
 ### 常用命令行一键接入

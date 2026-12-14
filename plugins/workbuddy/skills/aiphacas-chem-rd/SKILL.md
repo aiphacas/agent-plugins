@@ -1,6 +1,9 @@
 ---
 name: aiphacas-chem-rd
-description: "易合成 AIPHACAS 化学研发平台 MCP 工具使用指南：化合物身份确认、一站式概览、市场现货与参考报价、反应条件检索、逆合成路线分析与断点续查。触发词：化合物、CAS、SMILES、InChIKey、结构式、能不能买到、多少钱、报价、现货、反应条件、反应式检索、怎么合成、逆合成、合成路线、路线评分、任务查询。"
+description: "易合成 AIPHACAS 化学研发 MCP 工具指南：化合物身份与结构查询、市场现货参考报价、文献反应条件检索与逆合成路线规划。"
+metadata:
+  display_name: "易合成化学研发助手"
+  display_description: "连接易合成 AIPHACAS 平台，查询化合物身份与结构、市场参考报价、反应条件与逆合成路线。"
 ---
 
 # AIPHACAS 化学研发工具使用指南
