@@ -50,13 +50,16 @@ def _load_assets() -> Tuple[dict, str, str, str, bytes, bytes]:
     return meta, skill_md, agent_md, rules_md, logo_svg, logo_png
 
 
-def _platform_readme(meta: dict, title: str, install_steps: List[str]) -> bytes:
+def _platform_readme(meta: dict, title: str, install_steps: List[str], agent_key: str = "") -> bytes:
+    base_token_url = str(meta.get("tokenUrl") or "https://agent.aiphacas.com/mcp-token").rstrip("/")
+    token_direct_url = f"{base_token_url}?agent={agent_key}" if agent_key else base_token_url
     lines = [
         f"# {meta['displayName']['zh']}（{title}）",
         "",
         meta["description"]["zh"],
         "",
         f"- 远程 MCP 服务地址：`{meta['mcpUrl']}`",
+        f"- 直达 Token 生成页：{token_direct_url}",
         f"- 接入与 Token 文档：{meta['docUrl']}",
         f"- 官方仓库：{meta['repository']}",
         f"- 平台首页：{meta['homepage']}",
@@ -137,8 +140,8 @@ def _build_workbuddy(meta: dict, skill_md: str, agent_md: str, logo_png: bytes) 
                                 "zh": "新版 WorkBuddy 支持 OAuth 浏览器一键登录；若客户端弹出本表单，请粘贴在 agent.aiphacas.com 生成的 API Token。",
                                 "en": "Enter your AIPHACAS API token generated from agent.aiphacas.com.",
                             },
-                            "docUrl": meta["docUrl"],
-                            "docLabel": {"zh": "如何获取 Token?", "en": "How to get a token?"},
+                            "docUrl": f"{str(meta.get('tokenUrl') or 'https://agent.aiphacas.com/mcp-token').rstrip('/')}?agent=workbuddy",
+                            "docLabel": {"zh": "直达生成 API Token", "en": "Generate API Token"},
                             "fields": [
                                 {
                                     "key": "AIPHACAS_API_TOKEN",
@@ -171,8 +174,9 @@ def _build_workbuddy(meta: dict, skill_md: str, agent_md: str, logo_png: bytes) 
             [
                 "在 WorkBuddy 客户端导入 `aiphacas-chem-workbuddy.zip`（或通过专家市场安装）。",
                 "首次连接 `https://mcp.aiphacas.com/mcp` 时，新版客户端会自动打开浏览器完成 OAuth 授权。",
-                "若使用手动 Token 模式，请前往 `https://agent.aiphacas.com/#open=mcp` 生成并粘贴。",
+                "若使用手动 Token 模式，请直达 `https://agent.aiphacas.com/mcp-token?agent=workbuddy` 生成并粘贴。",
             ],
+            agent_key="workbuddy",
         ),
     }
 
@@ -209,8 +213,9 @@ def _build_claude(meta: dict, skill_md: str, agent_md: str, logo_svg: bytes) -> 
                 "Claude Code：运行 `/plugin marketplace add aiphacas/agent-plugins` 后执行 `/plugin install aiphacas-chem-rd@aiphacas`。",
                 "Claude Cowork：在 Customize -> Plugins 中上传 `aiphacas-chem-claude.zip`。",
                 "Claude Desktop / claude.ai：亦可在 Settings -> Connectors 添加远程 MCP `https://mcp.aiphacas.com/mcp` 并走 OAuth 登录。",
-                "千问办公（企业空间）：本包遵循标准 `.claude-plugin/plugin.json` 结构，可直接作为专家套件上传。",
+                "千问办公（企业空间）：本包遵循标准 `.claude-plugin/plugin.json` 结构，可直接作为专家套件上传；手动获取 Token 可直达 `https://agent.aiphacas.com/mcp-token?agent=claude`。",
             ],
+            agent_key="claude",
         ),
     }
 
@@ -251,8 +256,9 @@ def _build_codex(meta: dict, skill_md: str, logo_svg: bytes) -> Dict[str, bytes]
             [
                 "Codex 界面上传：在「创建插件」弹窗直接上传 `aiphacas-chem-codex.zip`（严格符合 Agent Plugins 1.0.0 Schema）。",
                 "Codex CLI 命令行接入：`codex mcp add aiphacas-chem-rd --url https://mcp.aiphacas.com/mcp` 后执行 `codex mcp login aiphacas-chem-rd`。",
-                "开启新会话后直接输入 CAS 号、化合物名称或 SMILES 即可调用易合成研发工具。",
+                "开启新会话后直接输入 CAS 号、化合物名称或 SMILES 即可调用易合成研发工具；如需手动 API Token 请直达 `https://agent.aiphacas.com/mcp-token?agent=codex`。",
             ],
+            agent_key="codex",
         ),
     }
 
@@ -292,8 +298,9 @@ def _build_antigravity(meta: dict, skill_md: str, agent_md: str, rules_md: str, 
             [
                 "将 `aiphacas-chem-antigravity.zip` 解压为 `aiphacas-chem-rd/`，放到 `~/.gemini/config/plugins/`（全局）或 `.agents/plugins/`（工作区）。",
                 "Antigravity 会自动发现 `plugin.json`、`mcp_config.json`、`skills/`、`agents/` 与 `rules/AGENTS.md`。",
-                "首次连接 `https://mcp.aiphacas.com/mcp` 按提示完成易合成账号 OAuth 登录即可使用。",
+                "首次连接 `https://mcp.aiphacas.com/mcp` 按提示完成易合成账号 OAuth 登录即可使用；如需手动 Token 可直达 `https://agent.aiphacas.com/mcp-token?agent=antigravity`。",
             ],
+            agent_key="antigravity",
         ),
     }
 
@@ -382,8 +389,9 @@ def _build_skill_only(meta: dict, skill_md: str) -> Dict[str, bytes]:
             [
                 "在豆包工作（我的技能 -> 上传技能）或千问办公（扩展 -> 技能 -> 上传技能）直接上传 `aiphacas-chem-skill.zip`。",
                 "在对应平台的「连接器 / MCP 配置」中填入远程 Streamable HTTP 地址 `https://mcp.aiphacas.com/mcp`。",
-                "如平台需要手动 Token，请前往 `https://agent.aiphacas.com/#open=mcp` 生成后替换 `${AIPHACAS_API_TOKEN}`。",
+                "如平台需要手动 Token，请直达 `https://agent.aiphacas.com/mcp-token?agent=qwen`（或 `?agent=doubao`）生成后一键复制即用配置。",
             ],
+            agent_key="qwen",
         ),
     }
 

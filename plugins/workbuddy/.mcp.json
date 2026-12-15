@@ -27,10 +27,10 @@
               "zh": "新版 WorkBuddy 支持 OAuth 浏览器一键登录；若客户端弹出本表单，请粘贴在 agent.aiphacas.com 生成的 API Token。",
               "en": "Enter your AIPHACAS API token generated from agent.aiphacas.com."
             },
-            "docUrl": "https://agent.aiphacas.com/docs/mcp-connect",
+            "docUrl": "https://agent.aiphacas.com/mcp-token?agent=workbuddy",
             "docLabel": {
-              "zh": "如何获取 Token?",
-              "en": "How to get a token?"
+              "zh": "直达生成 API Token",
+              "en": "Generate API Token"
             },
             "fields": [
               {

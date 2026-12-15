@@ -3,6 +3,7 @@
 连接易合成 AIPHACAS 化学研发平台，提供化合物身份解析、一站式概览、市场可得性与参考报价、反应条件检索及逆合成路线分析。
 
 - 远程 MCP 服务地址：`https://mcp.aiphacas.com/mcp`
+- 直达 Token 生成页：https://agent.aiphacas.com/mcp-token?agent=codex
 - 接入与 Token 文档：https://agent.aiphacas.com/docs/mcp-connect
 - 官方仓库：https://github.com/aiphacas/agent-plugins
 - 平台首页：https://agent.aiphacas.com
@@ -12,7 +13,7 @@
 
 1) Codex 界面上传：在「创建插件」弹窗直接上传 `aiphacas-chem-codex.zip`（严格符合 Agent Plugins 1.0.0 Schema）。
 2) Codex CLI 命令行接入：`codex mcp add aiphacas-chem-rd --url https://mcp.aiphacas.com/mcp` 后执行 `codex mcp login aiphacas-chem-rd`。
-3) 开启新会话后直接输入 CAS 号、化合物名称或 SMILES 即可调用易合成研发工具。
+3) 开启新会话后直接输入 CAS 号、化合物名称或 SMILES 即可调用易合成研发工具；如需手动 API Token 请直达 `https://agent.aiphacas.com/mcp-token?agent=codex`。
 
 ## 包含能力（7 个只读与受控计算 MCP 工具）
 

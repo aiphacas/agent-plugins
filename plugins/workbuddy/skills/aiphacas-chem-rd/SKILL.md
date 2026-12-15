@@ -106,7 +106,7 @@ metadata:
 | `NO_RESULT` | 明说未查到，给出可能原因（未收录或标识有误），不得凭常识冒充平台数据 |
 | `INVALID_PARAM` | 说明参数非法（例如误把 CAS 当 SMILES 传入），改用 `resolve_compound` 获取标准结构后重试 |
 | `TIMEOUT` | 说明任务仍在后台运行，提供 `task_id` 与 `view_url` 供浏览器查看 |
-| `TOKEN_INVALID` | 将返回体中 `user_action` 的修复指引原样转告用户 |
+| `TOKEN_INVALID` | 将返回体中 `user_action` 的修复指引原样转告用户；如需新生成 API Token，引导其直接访问 `https://agent.aiphacas.com/mcp-token` |
 | `QUOTA_EXCEEDED` | 如实告知限流或额度不足，不得改参数高频重试绕过 |
 | `FORBIDDEN` | 受管制化学品（剧毒/易制毒/易制爆）或机构未开通权限，明确做合规说明，严禁提供合成路线 |
 

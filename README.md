@@ -24,8 +24,8 @@
 https://mcp.aiphacas.com/mcp
 ```
 
-- 鉴权方式一（推荐）：标准 MCP OAuth 2.1（PKCE S256 / CIMD / 动态注册），WorkBuddy、Claude、Codex、Antigravity 等客户端连接时会自动拉起浏览器完成登录授权，无需手动复制密钥。
-- 鉴权方式二（兼容手动凭证）：前往 [https://agent.aiphacas.com/#open=mcp](https://agent.aiphacas.com/#open=mcp) 生成 API Token，按 `Authorization: Bearer <你的 Token>` 填入客户端连接器。
+- 鉴权方式一（推荐）：标准 MCP OAuth 2.1（PKCE S256 / CIMD / 动态注册），WorkBuddy、Claude、Codex、Antigravity、豆包工作等客户端连接时会自动拉起浏览器完成登录授权，无需手动复制密钥。
+- 鉴权方式二（兼容手动凭证 · 支持按平台直达）：前往 [https://agent.aiphacas.com/mcp-token](https://agent.aiphacas.com/mcp-token) 生成 API Token（支持带平台参数直达，如 `?agent=workbuddy`、`?agent=claude`、`?agent=codex`、`?agent=antigravity`、`?agent=doubao`、`?agent=qwen`，登录后自动选中对应平台并提供一键复制即用配置）。
 - 详细接入文档：[https://agent.aiphacas.com/docs/mcp-connect](https://agent.aiphacas.com/docs/mcp-connect)
 
 ---

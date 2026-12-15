@@ -3,6 +3,7 @@
 连接易合成 AIPHACAS 化学研发平台，提供化合物身份解析、一站式概览、市场可得性与参考报价、反应条件检索及逆合成路线分析。
 
 - 远程 MCP 服务地址：`https://mcp.aiphacas.com/mcp`
+- 直达 Token 生成页：https://agent.aiphacas.com/mcp-token?agent=workbuddy
 - 接入与 Token 文档：https://agent.aiphacas.com/docs/mcp-connect
 - 官方仓库：https://github.com/aiphacas/agent-plugins
 - 平台首页：https://agent.aiphacas.com
@@ -12,7 +13,7 @@
 
 1) 在 WorkBuddy 客户端导入 `aiphacas-chem-workbuddy.zip`（或通过专家市场安装）。
 2) 首次连接 `https://mcp.aiphacas.com/mcp` 时，新版客户端会自动打开浏览器完成 OAuth 授权。
-3) 若使用手动 Token 模式，请前往 `https://agent.aiphacas.com/#open=mcp` 生成并粘贴。
+3) 若使用手动 Token 模式，请直达 `https://agent.aiphacas.com/mcp-token?agent=workbuddy` 生成并粘贴。
 
 ## 包含能力（7 个只读与受控计算 MCP 工具）
 

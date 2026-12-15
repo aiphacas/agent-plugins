@@ -3,6 +3,7 @@
 连接易合成 AIPHACAS 化学研发平台，提供化合物身份解析、一站式概览、市场可得性与参考报价、反应条件检索及逆合成路线分析。
 
 - 远程 MCP 服务地址：`https://mcp.aiphacas.com/mcp`
+- 直达 Token 生成页：https://agent.aiphacas.com/mcp-token?agent=antigravity
 - 接入与 Token 文档：https://agent.aiphacas.com/docs/mcp-connect
 - 官方仓库：https://github.com/aiphacas/agent-plugins
 - 平台首页：https://agent.aiphacas.com
@@ -12,7 +13,7 @@
 
 1) 将 `aiphacas-chem-antigravity.zip` 解压为 `aiphacas-chem-rd/`，放到 `~/.gemini/config/plugins/`（全局）或 `.agents/plugins/`（工作区）。
 2) Antigravity 会自动发现 `plugin.json`、`mcp_config.json`、`skills/`、`agents/` 与 `rules/AGENTS.md`。
-3) 首次连接 `https://mcp.aiphacas.com/mcp` 按提示完成易合成账号 OAuth 登录即可使用。
+3) 首次连接 `https://mcp.aiphacas.com/mcp` 按提示完成易合成账号 OAuth 登录即可使用；如需手动 Token 可直达 `https://agent.aiphacas.com/mcp-token?agent=antigravity`。
 
 ## 包含能力（7 个只读与受控计算 MCP 工具）
 

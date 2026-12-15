@@ -3,6 +3,7 @@
 连接易合成 AIPHACAS 化学研发平台，提供化合物身份解析、一站式概览、市场可得性与参考报价、反应条件检索及逆合成路线分析。
 
 - 远程 MCP 服务地址：`https://mcp.aiphacas.com/mcp`
+- 直达 Token 生成页：https://agent.aiphacas.com/mcp-token?agent=qwen
 - 接入与 Token 文档：https://agent.aiphacas.com/docs/mcp-connect
 - 官方仓库：https://github.com/aiphacas/agent-plugins
 - 平台首页：https://agent.aiphacas.com
@@ -12,7 +13,7 @@
 
 1) 在豆包工作（我的技能 -> 上传技能）或千问办公（扩展 -> 技能 -> 上传技能）直接上传 `aiphacas-chem-skill.zip`。
 2) 在对应平台的「连接器 / MCP 配置」中填入远程 Streamable HTTP 地址 `https://mcp.aiphacas.com/mcp`。
-3) 如平台需要手动 Token，请前往 `https://agent.aiphacas.com/#open=mcp` 生成后替换 `${AIPHACAS_API_TOKEN}`。
+3) 如平台需要手动 Token，请直达 `https://agent.aiphacas.com/mcp-token?agent=qwen`（或 `?agent=doubao`）生成后一键复制即用配置。
 
 ## 包含能力（7 个只读与受控计算 MCP 工具）
 
