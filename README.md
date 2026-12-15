@@ -61,17 +61,21 @@ codex mcp login aiphacas-chem-rd
 
 ---
 
-## 三、开放的 7 个专业化学研发 MCP 工具
+## 三、开放的 11 个专业化学研发 MCP 工具
 
 当前对外开放只读查询与受控计算能力，不含下单、退款、改库存或写实验记录等任何业务写操作：
 
 1) `resolve_compound`：按 CAS / SMILES / InChIKey / 中英文名确认权威化合物身份与标准 SMILES（多候选自动消歧）
-2) `get_compound_overview`：一次性并行聚合基础物性、结构与市场报价概览
-3) `check_catalog`：查询指定 CAS 的市场现货可得性与精选参考报价（附抓取时点）
-4) `search_reactions`：检索文献反应条件（反应物 >> 产物、条件、产率、相似度、DOI）
-5) `submit_reaction_search`：发起反应搜索或反应式模板检索（支持 `原料>>产物` 反应式 SMILES）
-6) `submit_retrosynthesis`：基于目标分子标准 SMILES 发起逆合成路线规划（返回任务号与交互式直达链接）
-7) `fetch_retrosynthesis`：读取逆合成候选路线、完整合成树及 AI 四项评分（支持断点续查）
+2) `batch_resolve_compounds`：一次并发批量解析最多 15 个化合物身份与结构
+3) `get_compound_overview`：一次性并行聚合基础物性、结构与市场报价概览
+4) `analyze_molecules`：原生 RDKit 批量校验、分子式/精确分子量、R/S 手性中心、cLogP/TPSA、酸碱/保护基识别与后处理分离提示
+5) `read_literature`：读取指定 DOI 文献或专利号的本地全文 PDF 正文与摘要（未收录新论文自动兜底公开学术摘要）
+6) `check_catalog`：查询指定 CAS 的市场现货可得性与精选参考报价（附抓取时点）
+7) `search_reactions`：检索文献反应条件（反应物 >> 产物、条件、产率、相似度、DOI）
+8) `submit_reaction_search`：发起反应搜索或反应式模板检索（支持 `原料>>产物` 反应式 SMILES）
+9) `submit_retrosynthesis`：基于目标分子标准 SMILES 发起逆合成路线规划（返回任务号与交互式直达链接）
+10) `fetch_retrosynthesis`：读取逆合成候选路线、完整合成树及 AI 四项评分（支持断点续查）
+11) `get_account_quota`：免费自检当前账号各项剩余调用额度与积分余额
 
 安全与合规底线：
 - 服务端内置 RDKit 语法校验、危化品目录核验与 SMARTS 拓扑子结构硬拦截，依法不对受管制化学品提供合成路线。
