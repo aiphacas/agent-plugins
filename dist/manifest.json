@@ -8,8 +8,8 @@
     {
       "target": "workbuddy",
       "filename": "aiphacas-chem-workbuddy.zip",
-      "size": 59743,
-      "sha256": "2bfad8ebea3a72fa8f85c27579c306ec3722d25371240c124d2d1f0607fcf26a",
+      "size": 59942,
+      "sha256": "e9e9d44316b3f12a1e617a22774a978676d70a20af2e1868df554cbc0c0a49c5",
       "files": [
         ".codebuddy-plugin/plugin.json",
         ".mcp.json",
@@ -23,8 +23,8 @@
     {
       "target": "claude",
       "filename": "aiphacas-chem-claude.zip",
-      "size": 13787,
-      "sha256": "abf0ee2c54817895054b26ef3ea2674378946cb48d7f3bdf62316cd6026751c8",
+      "size": 13986,
+      "sha256": "d318fb8bdcebd64cdf157ad0fad1df33cc28fa3b5a225895ad267bcc9775eae5",
       "files": [
         ".claude-plugin/plugin.json",
         ".mcp.json",
@@ -37,8 +37,8 @@
     {
       "target": "codex",
       "filename": "aiphacas-chem-codex.zip",
-      "size": 11501,
-      "sha256": "15662e2c6c7c2e0dad352648992b9778550b996d6034d52f32837ef0c578c9c6",
+      "size": 11700,
+      "sha256": "ea647a3dd26174124157561d80f542a3148a0864ec34b758ce6aeac6f2311de1",
       "files": [
         "README.md",
         "assets/logo.svg",
@@ -50,8 +50,8 @@
     {
       "target": "antigravity",
       "filename": "aiphacas-chem-antigravity.zip",
-      "size": 14877,
-      "sha256": "a9c61f35009d058c07951e80048a641d1d3361b84fb2d0568cd3fb4e319f609a",
+      "size": 15076,
+      "sha256": "49e659dcd93a5293b182b2a7f10e950b5717b9444e6ec5700974c6e7e09e6d2a",
       "files": [
         "README.md",
         "agents/aiphacas-chemistry-rd-expert.md",
@@ -65,8 +65,8 @@
     {
       "target": "doubao",
       "filename": "aiphacas-chem-doubao.zip",
-      "size": 30239,
-      "sha256": "ff632967e1a88ef57c040bdc806d35f06717844a120b3a5210cf2bb34db3b436",
+      "size": 30438,
+      "sha256": "f85db3e804f95e81afa66cd818a471ef00ea7ce37f5b4475a5ffabe167da9f4a",
       "files": [
         "com.doubao/assets/icon.png",
         "mcp.json",
@@ -77,8 +77,8 @@
     {
       "target": "skill-only",
       "filename": "aiphacas-chem-skill.zip",
-      "size": 5668,
-      "sha256": "d40331ecc8c641ddea413ce70d0ef240c2c6d2fc4fcbeb0cc1901880804acaf3",
+      "size": 5867,
+      "sha256": "7999222e9246809ce501a74a114a9cf27f353bcdbc8c42b597edd35c51a2e485",
       "files": [
         "README.md",
         "SKILL.md",
